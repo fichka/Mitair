@@ -1,0 +1,11 @@
+{
+  "provider_map": {
+    "AirGradient": 0,
+    "AirNow": 1,
+    "Clarity": 2
+  },
+  "rows": 544943,
+  "stations": 146,
+  "date_min": "2020-04-09 16:00:00+00:00",
+  "date_max": "2026-01-07 19:00:00+00:00"
+}

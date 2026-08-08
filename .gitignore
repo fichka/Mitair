@@ -1,0 +1,13 @@
+.idea/
+.android-tools/
+**/.codex-runtime/
+**/.expo/
+**/.gradle/
+**/.pytest_cache/
+**/.venv/
+**/.venv312/
+**/__pycache__/
+**/node_modules/
+**/.env
+**/.env.local
+*.corrupt.zip
