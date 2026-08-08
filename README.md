@@ -2,14 +2,14 @@
 
 > **Персональный навигатор по воздуху для родителей школьников Алматы:** Mitair превращает локальный прогноз загрязнения в конкретное решение — когда выйти, каким маршрутом идти и стоит ли переносить активность ребёнка в помещение.
 
-[![Track](https://img.shields.io/badge/Tech%20Vision%202026-Smart%20City%20%26%20GreenTech-176B5B)](#)
+[![Track](https://img.shields.io/badge/AITK%20Hackathon-Smart%20City%20%26%20GreenTech-176B5B)](#)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84)](#)
 [![Frontend](https://img.shields.io/badge/frontend-Expo%20%2B%20React%20Native-000020)](#)
 [![Backend](https://img.shields.io/badge/backend-FastAPI-009688)](#)
 [![Data](https://img.shields.io/badge/data-Supabase-3ECF8E)](#)
 
 **Трек:** Smart City & GreenTech — мониторинг экологии
-**Хакатон:** Tech Vision, Казахстан, июль 2026
+**Хакатон:** AITK Hackathon
 **Лендинг и APK:** [mitair.vercel.app](https://mitair.vercel.app) · [скачать Android APK](https://mitair.vercel.app/Mitair.apk?build=20260721-release)
 
 ---
