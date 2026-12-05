@@ -13,5 +13,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
+# The PM2.5 forecaster (app/routers/air_quality.py) imports the `ml` package
+# and reads its weights and evaluation report from ./ml at runtime.
+COPY ml ./ml
 
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
