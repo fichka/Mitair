@@ -14,6 +14,56 @@
 
 ---
 
+## Overview (English)
+
+Mitair is an Android app that helps parents in Almaty decide when and how their children should be outside on polluted days. City AQI tells you what the air is like; Mitair answers the practical question: *is it safer for my child to walk to school now or in 40 minutes, by this route or another one, or to move the activity indoors?* It compares concrete options and recommends the one with the lower expected exposure.
+
+The MVP was built in five days for the AITK Hackathon (Smart City & GreenTech track). Landing page and Android APK: [mitair.vercel.app](https://mitair.vercel.app).
+
+**What it does**
+
+- Local PM2.5, PM10, AQI, weather and a 24-hour forecast (Open-Meteo / CAMS)
+- Personal Exposure Score (0 to 100) based on route, duration, activity type and sensitivity profile, with ranked ways to reduce it
+- Safe Routes: real OpenStreetMap routes scored by pollution along the path
+- Community reports of smoke or dust, turned into wind-based spread zones (now, +30 min, +1 h, +3 h) and a school status: Normal, Caution or Move Indoors
+- Mitair Copilot: context-aware answers about walks, windows and safe times (Gemini, with a rule-based fallback)
+- Email and Google sign-in via Supabase, offline-first state, RU / EN / KK interface
+
+**Open Almaty PM2.5 forecasting model**
+
+Residual LightGBM models predict PM2.5 at a station 1, 6, 12 and 24 hours ahead. Results on a temporal holdout (Sep 1 to Oct 15, 2025) against a persistence baseline:
+
+| Horizon | Persistence MAE | Model MAE | Improvement |
+|---:|---:|---:|---:|
+| 1 h | 2.624 | 2.383 | 9.2% |
+| 6 h | 6.981 | 5.466 | 21.7% |
+| 12 h | 8.559 | 6.499 | 24.1% |
+| 24 h | 7.941 | 7.234 | 8.9% |
+
+Weights, feature engineering, inference and retraining code live in [`almaty_air_quality_models/`](almaty_air_quality_models) and [`Mitair/backend/ml/air_quality/`](Mitair/backend/ml/air_quality). The backend serves the model at `POST /api/v1/air-quality/predict`.
+
+**Stack:** Expo + React Native + TypeScript (Android), FastAPI + Pydantic + SQLAlchemy, Supabase (Auth, Postgres, Storage, Row Level Security), LightGBM.
+
+**Quick start (backend, demo mode)**
+
+```bash
+cd Mitair/backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q                     # 90 tests
+python -m uvicorn app.main:app --port 8001 --reload
+```
+
+Then open http://127.0.0.1:8001/docs. Without a `.env` file the API runs in demo mode with SQLite and mock providers. Mobile app setup, Supabase configuration and deployment are described in the Russian sections below and in [`Mitair/DEPLOYMENT.md`](Mitair/DEPLOYMENT.md).
+
+**Status and limitations.** This is a hackathon MVP and it labels its data honestly. The LightGBM model is not yet connected to a live station feed, exposure reduction is an explainable heuristic estimate rather than a measured dose, the community feed and the four school records are marked as simulated demo data, and push or SMS notifications are stored but not yet delivered. See "Что после хакатона" below for the roadmap.
+
+**License.** Mitair's own code is released under the [MIT License](LICENSE). The microplastic detection weights in `Mitair/notebooks/microplastic_yolov8s/` were trained with Ultralytics YOLOv8, and the optional YOLO service depends on the `ultralytics` package; both are covered by AGPL-3.0. Air quality and map data come from Open-Meteo / CAMS and OpenStreetMap under their own terms.
+
+The rest of this README is in Russian.
+
+---
+
 ## Одна боль — один пользователь
 
 ### Пользователь
@@ -311,7 +361,7 @@ mitair/
 ### 1. Получить код
 
 ```powershell
-git clone https://github.com/sronters/mitair.git
+git clone https://github.com/fichka/Mitair.git
 cd mitair
 ```
 
